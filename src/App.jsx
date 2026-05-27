@@ -6,6 +6,8 @@ import {
   MapPin,
   FileText,
   ExternalLink,
+  Phone,
+  MessageCircle,
   Cpu,
   Factory,
   Database,
@@ -799,62 +801,275 @@ function BrandSection() {
 }
 
 function ContactFooter() {
-  const visitEstimate = useMemo(
-    () => Math.floor(Date.now() / 86400000) % 10000,
-    []
-  );
+  const [contactChoice, setContactChoice] = useState(null);
 
   return (
-    <section id="contact" className="bg-[#050505] px-6 py-24 text-white">
-      <div className="mx-auto max-w-5xl rounded-[2rem] border border-white/10 bg-[#b8c4b4] p-8 text-center text-black shadow-2xl sm:p-12">
-        <p className="text-sm font-black uppercase tracking-[0.25em] opacity-70">
-          Contact / links
-        </p>
-        <h2 className="mt-4 text-4xl font-black tracking-[-0.06em] sm:text-6xl">
-          Professional outside. Personal inside.
-        </h2>
-        <p className="mx-auto mt-5 max-w-2xl leading-7 opacity-80">
-          Replace these links with your real email, Instagram, LinkedIn, GitHub,
-          Spotify, writing page, and future shop.
-        </p>
+    <section
+      id="contact"
+      className="scroll-mt-8 bg-[#050505] px-6 py-20 text-white sm:py-24"
+    >
+      <div className="mx-auto max-w-7xl">
+        {/* Heading block — same rhythm as BrandSection / SectionTitle */}
+        <div className="mx-auto mb-6 max-w-3xl text-center">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-slate-500">
+            Contact / Links
+          </p>
 
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a
-            href="mailto:your.email@example.com"
-            className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-white hover:bg-slate-900"
-          >
-            <Mail size={18} /> Email
-          </a>
-          <a
-            href="https://www.instagram.com"
-            className="inline-flex items-center gap-2 rounded-full border border-black/20 px-6 py-3 text-sm font-bold hover:bg-black/10"
-          >
-            <ExternalLink size={18} /> Instagram
-          </a>
-          <a
-            href="https://www.linkedin.com"
-            className="inline-flex items-center gap-2 rounded-full border border-black/20 px-6 py-3 text-sm font-bold hover:bg-black/10"
-          >
-            <ExternalLink size={18} /> LinkedIn
-          </a>
-          <a
-            href="/cv.pdf"
-            className="inline-flex items-center gap-2 rounded-full border border-black/20 px-6 py-3 text-sm font-bold hover:bg-black/10"
-          >
-            <FileText size={18} /> CV
-          </a>
+          <h2 className="text-3xl font-bold tracking-tight text-slate-50 sm:text-4xl">
+            Conversation is human nature
+          </h2>
+
+          <p className="mt-4 text-base leading-7 text-slate-400">
+            I welcome every thoughtful exchange around engineering, technology,
+            design, art, and culture.
+          </p>
         </div>
 
-        <div className="mt-8 flex items-center justify-center gap-2 text-sm opacity-70">
-          <MapPin size={16} /> Aachen, Germany · Soft visit counter placeholder:{" "}
-          {visitEstimate}
+        {/* Main contact card */}
+        <div className="mx-auto max-w-6xl rounded-[2rem] border border-white/10 bg-[#b8c4b4] p-5 text-black shadow-2xl sm:p-6">
+          <div className="grid gap-8 lg:grid-cols-[1fr_auto_1fr] lg:items-center">
+            {/* Left side */}
+            <div className="text-center lg:text-right">
+              <p className="text-base leading-8 text-black/70">
+                Bring ideas, problems, stories, or sparks. I like conversations
+                that move from curiosity to something worth building.
+              </p>
+            </div>
+
+            {/* Divider */}
+            <div className="mx-auto hidden h-36 w-px bg-black/15 lg:block" />
+
+            {/* Right side */}
+            <div className="text-center lg:text-left">
+              <h3 className="text-3xl font-bold tracking-tight text-black sm:text-4xl">
+                Let’s have a chat.
+              </h3>
+
+              {/* Main contact actions */}
+              <div className="mt-8 flex flex-wrap justify-center gap-4 lg:justify-start">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setContactChoice(contactChoice === "email" ? null : "email")
+                  }
+                  className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition hover:scale-[1.03] ${
+                    contactChoice === "email"
+                      ? "bg-black text-white"
+                      : "border border-black/25 text-black hover:bg-black hover:text-white"
+                  }`}
+                >
+                  <Mail size={18} />
+                  Email
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setContactChoice(contactChoice === "call" ? null : "call")
+                  }
+                  className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition hover:scale-[1.03] ${
+                    contactChoice === "call"
+                      ? "bg-black text-white"
+                      : "border border-black/25 text-black hover:bg-black hover:text-white"
+                  }`}
+                >
+                  <Phone size={18} />
+                  Call
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setContactChoice(
+                      contactChoice === "whatsapp" ? null : "whatsapp"
+                    )
+                  }
+                  className={`inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition hover:scale-[1.03] ${
+                    contactChoice === "whatsapp"
+                      ? "bg-black text-white"
+                      : "border border-black/25 text-black hover:bg-black hover:text-white"
+                  }`}
+                >
+                  <MessageCircle size={18} />
+                  WhatsApp
+                </button>
+              </div>
+
+              {/* Contact prompt panel */}
+              {contactChoice && (
+                <div className="mt-5 rounded-2xl border border-black/10 bg-white/40 p-4">
+                  {contactChoice === "email" && (
+                    <div>
+                      <p className="mb-3 text-sm font-semibold text-black/60">
+                        Choose email type
+                      </p>
+
+                      <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
+                        <a
+                          href="mailto:kanouj.g.t@gmail.com"
+                          className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-black"
+                        >
+                          Personal
+                          <ExternalLink size={16} />
+                        </a>
+
+                        <a
+                          href="mailto:97kanouj.g.t@gmail.com"
+                          className="inline-flex items-center gap-2 rounded-full border border-black/25 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-black hover:text-white"
+                        >
+                          Professional
+                          <ExternalLink size={16} />
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {contactChoice === "call" && (
+                    <div>
+                      <p className="mb-3 text-sm font-semibold text-black/60">
+                        Choose phone number
+                      </p>
+
+                      <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
+                        <a
+                          href="tel:+491623594686"
+                          className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-black"
+                        >
+                          Germany
+                          <Phone size={16} />
+                        </a>
+
+                        <a
+                          href="tel:+918585898128"
+                          className="inline-flex items-center gap-2 rounded-full border border-black/25 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-black hover:text-white"
+                        >
+                          India
+                          <Phone size={16} />
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {contactChoice === "whatsapp" && (
+                    <div>
+                      <p className="mb-3 text-sm font-semibold text-black/60">
+                        Choose WhatsApp number
+                      </p>
+
+                      <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
+                        <a
+                          href="https://wa.me/491623594686"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white hover:text-black"
+                        >
+                          Germany
+                          <MessageCircle size={16} />
+                        </a>
+
+                        <a
+                          href="https://wa.me/918585898128"
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-black/25 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-black hover:text-white"
+                        >
+                          India
+                          <MessageCircle size={16} />
+                        </a>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {/* Social links */}
+              <p className="mt-8 text-sm font-semibold uppercase tracking-[0.22em] text-black/55">
+                Follow me here
+              </p>
+
+              <div className="mt-5 flex flex-wrap justify-center gap-3 lg:justify-start">
+                <a
+                  href="https://www.linkedin.com/in/kanouj-guha-thakurta-02986212b/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/25 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-black hover:text-white"
+                >
+                  LinkedIn
+                  <ExternalLink size={16} />
+                </a>
+
+                <a
+                  href="https://www.instagram.com/hello.kanouj.here/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/25 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-black hover:text-white"
+                >
+                  Instagram
+                  <ExternalLink size={16} />
+                </a>
+
+                <a
+                  href="https://github.com/Kanouj"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/25 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-black hover:text-white"
+                >
+                  GitHub
+                  <ExternalLink size={16} />
+                </a>
+
+                <a
+                  href="https://x.com/KanoujGuha"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/25 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-black hover:text-white"
+                >
+                  X
+                  <ExternalLink size={16} />
+                </a>
+
+                <a
+                  href="https://www.facebook.com/kanouj.guhathakurta/"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/25 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-black hover:text-white"
+                >
+                  Facebook
+                  <ExternalLink size={16} />
+                </a>
+
+                <a
+                  href="https://discordapp.com/users/328746517013856266"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/25 px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-black hover:text-white"
+                >
+                  Discord
+                  <ExternalLink size={16} />
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Location and availability */}
+          <div className="mx-auto mt-10 max-w-3xl text-center">
+            <div className="flex items-center justify-center gap-2 text-sm text-black/65">
+              <MapPin size={16} />
+              Aachen, Germany
+            </div>
+
+            <p className="mt-3 text-base leading-7 text-black/70">
+              Born in India, based in Germany, and available for worldwide
+              technical and creative project collaborations.
+            </p>
+          </div>
         </div>
+
+        <footer className="mt-12 border-t border-white/10 pt-8 text-center text-sm text-slate-500">
+          © {new Date().getFullYear()} Kanouj. Personal brand, professional
+          portfolio, living archive.
+        </footer>
       </div>
-
-      <footer className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-8 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} Kanouj. Personal brand, professional
-        portfolio, living archive.
-      </footer>
     </section>
   );
 }
