@@ -234,7 +234,7 @@ function GlobalHeader() {
     let ticking = false;
 
     const updateHeaderTheme = () => {
-      const probeY = 80; // where the header visually sits
+      const probeY = 80;
       const lightSectionIds = ["professional"];
 
       const activeSection = [...document.querySelectorAll("section")].find(
@@ -274,24 +274,24 @@ function GlobalHeader() {
     : "border-white/45 bg-black/35 text-white shadow-black/40 hover:bg-white hover:text-black";
 
   return (
-    <header className="pointer-events-none fixed left-0 right-0 top-0 z-[100] h-[9rem]">
+    <header className="pointer-events-none fixed left-0 right-0 top-0 z-[100] h-[clamp(5rem,10vw,9rem)]">
       {/* Signature — top-left */}
       <a
         href="#home"
         aria-label="Home"
-        className="pointer-events-auto absolute left-6 top-2 group"
+        className="pointer-events-auto absolute left-[clamp(0.75rem,3vw,1.5rem)] top-[clamp(0.25rem,1.2vw,0.5rem)] group"
       >
         <img
           src="/hero-sign.png"
           alt="Kanouj signature"
-          className={`h-[7.5rem] w-auto object-contain drop-shadow-[0_3px_14px_rgba(0,0,0,0.45)] transition duration-500 ease-out group-hover:scale-[1.04] ${assetTheme}`}
+          className={`h-[clamp(3.8rem,8vw,7.5rem)] w-auto object-contain drop-shadow-[0_3px_14px_rgba(0,0,0,0.45)] transition duration-500 ease-out group-hover:scale-[1.04] ${assetTheme}`}
         />
       </a>
 
       {/* Contact — top-center */}
       <a
         href="#contact"
-        className={`pointer-events-auto absolute left-1/2 top-8 -translate-x-1/2 rounded-full border px-7 py-3 text-xs font-semibold uppercase tracking-[0.22em] shadow-lg backdrop-blur-md transition duration-500 ease-out ${contactTheme}`}
+        className={`pointer-events-auto absolute left-1/2 top-[clamp(1rem,2.5vw,2rem)] -translate-x-1/2 rounded-full border px-[clamp(1rem,2vw,1.75rem)] py-[clamp(0.45rem,1vw,0.75rem)] text-[clamp(0.62rem,1vw,0.75rem)] font-semibold uppercase tracking-[0.22em] shadow-lg backdrop-blur-md transition duration-500 ease-out ${contactTheme}`}
       >
         Contact
       </a>
@@ -300,12 +300,12 @@ function GlobalHeader() {
       <a
         href="#home"
         aria-label="KGT logo"
-        className="pointer-events-auto absolute right-2 top-2 group"
+        className="pointer-events-auto absolute right-[clamp(0.5rem,2vw,1rem)] top-[clamp(0.25rem,1.2vw,0.5rem)] group"
       >
         <img
           src="/hero-logo.png"
           alt="KGT logo"
-          className={`h-[7.5rem] w-[7.5rem] object-contain drop-shadow-[0_3px_14px_rgba(0,0,0,0.45)] transition duration-500 ease-out group-hover:scale-[1.04] ${assetTheme}`}
+          className={`h-[clamp(3.8rem,8vw,7.5rem)] w-[clamp(3.8rem,8vw,7.5rem)] object-contain drop-shadow-[0_3px_14px_rgba(0,0,0,0.45)] transition duration-500 ease-out group-hover:scale-[1.04] ${assetTheme}`}
         />
       </a>
     </header>
@@ -367,7 +367,7 @@ function ProfessionalHero() {
       <img
         src="/hero-kanouj.png"
         alt="Kanouj hero cover"
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover object-[52%_center] sm:object-[52%_center] md:object-center"
       />
 
       <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25" />
@@ -376,9 +376,9 @@ function ProfessionalHero() {
       <a
         href="#professional"
         aria-label="Scroll to professional section"
-        className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-5 text-[#c7d0bf]"
+        className="absolute bottom-[clamp(1.5rem,4vw,3rem)] left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-[clamp(0.75rem,2vw,1.25rem)] text-[#c7d0bf]"
       >
-        <span className="mb-5 max-w-xl text-center text-lg font-semibold leading-7 tracking-normal text-[#c7d0bf]/95">
+        <span className="max-w-xl text-center text-[clamp(0.95rem,1.3vw,1.125rem)] font-semibold leading-7 tracking-normal text-[#c7d0bf]/95">
           Welcome to my world
         </span>
 
