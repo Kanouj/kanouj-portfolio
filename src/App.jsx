@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowRight,
@@ -89,10 +89,34 @@ const experience = [
 ];
 
 const travelTimeline = [
-  { year: "2023", place: "Germany", note: "Aachen became the base for study, work, and reinvention.", x: 49, y: 34 },
-  { year: "2024", place: "Australia", note: "A strange food memory: crocodile rogan josh. Not great, unforgettable.", x: 82, y: 72 },
-  { year: "2025", place: "France", note: "Fast travel, museums, and the kind of days that become stories.", x: 46, y: 36 },
-  { year: "Next", place: "Japan / Korea", note: "Ramen, design culture, food streets, and urban rituals.", x: 76, y: 40 },
+  {
+    year: "2023",
+    place: "Germany",
+    note: "Aachen became the base for study, work, and reinvention.",
+    x: 49,
+    y: 34,
+  },
+  {
+    year: "2024",
+    place: "Australia",
+    note: "A strange food memory: crocodile rogan josh. Not great, unforgettable.",
+    x: 82,
+    y: 72,
+  },
+  {
+    year: "2025",
+    place: "France",
+    note: "Fast travel, museums, and the kind of days that become stories.",
+    x: 46,
+    y: 36,
+  },
+  {
+    year: "Next",
+    place: "Japan / Korea",
+    note: "Ramen, design culture, food streets, and urban rituals.",
+    x: 76,
+    y: 40,
+  },
 ];
 
 const drivenCars = [
@@ -103,31 +127,90 @@ const drivenCars = [
 ];
 
 const books = [
-  { title: "Book to add", lesson: "Add one sharp lesson from every book, not a long summary.", rating: "Mind 4/5 · Style 3/5 · Recommend 4/5" },
-  { title: "Mythology notes", lesson: "Characters become more interesting when you study their motives, flaws, and consequences.", rating: "Depth 5/5 · Drama 5/5 · Re-read 4/5" },
-  { title: "Politics / History", lesson: "Views should evolve with evidence, not with noise.", rating: "Clarity 4/5 · Relevance 5/5 · Debate 5/5" },
+  {
+    title: "Book to add",
+    lesson: "Add one sharp lesson from every book, not a long summary.",
+    rating: "Mind 4/5 · Style 3/5 · Recommend 4/5",
+  },
+  {
+    title: "Mythology notes",
+    lesson:
+      "Characters become more interesting when you study their motives, flaws, and consequences.",
+    rating: "Depth 5/5 · Drama 5/5 · Re-read 4/5",
+  },
+  {
+    title: "Politics / History",
+    lesson: "Views should evolve with evidence, not with noise.",
+    rating: "Clarity 4/5 · Relevance 5/5 · Debate 5/5",
+  },
 ];
 
-const music = ["Spotify playlist", "Top artists", "Songs I sing", "Jam sessions", "Performance photos"];
+const music = [
+  "Spotify playlist",
+  "Top artists",
+  "Songs I sing",
+  "Jam sessions",
+  "Performance photos",
+];
 
 const dailyUpdates = [
-  { type: "Photo", title: "Edited photo of the day", text: "Drop one edited image here every day with a short caption." },
-  { type: "KTTT", title: "Kanouj's Terribly Tiny Tales", text: "Tiny stories, observations, jokes, sharp thoughts, and strange memories." },
-  { type: "Opinion", title: "What I am thinking about", text: "A place for events, characters, videos, mythology, politics, and ideas worth revisiting." },
+  {
+    type: "Photo",
+    title: "Edited photo of the day",
+    text: "Drop one edited image here every day with a short caption.",
+  },
+  {
+    type: "KTTT",
+    title: "Kanouj's Terribly Tiny Tales",
+    text: "Tiny stories, observations, jokes, sharp thoughts, and strange memories.",
+  },
+  {
+    type: "Opinion",
+    title: "What I am thinking about",
+    text: "A place for events, characters, videos, mythology, politics, and ideas worth revisiting.",
+  },
 ];
 
 const brandIdeas = [
-  { icon: Utensils, title: "Ramen dream", text: "A future Kolkata café idea built around warm bowls, late-night conversations, and food that feels like a small ritual." },
-  { icon: PenLine, title: "KTTT", text: "Kanouj's Terribly Tiny Tales: short posts, poetic observations, chaotic thoughts, and personal micro-stories." },
-  { icon: ShoppingBag, title: "Merchandise", text: "Future drops: stickers, prints, notebooks, tees, photography posters, and mythology-inspired objects." },
+  {
+    icon: Utensils,
+    title: "Ramen dream",
+    text: "A future Kolkata café idea built around warm bowls, late-night conversations, and food that feels like a small ritual.",
+  },
+  {
+    icon: PenLine,
+    title: "KTTT",
+    text: "Kanouj's Terribly Tiny Tales: short posts, poetic observations, chaotic thoughts, and personal micro-stories.",
+  },
+  {
+    icon: ShoppingBag,
+    title: "Merchandise",
+    text: "Future drops: stickers, prints, notebooks, tees, photography posters, and mythology-inspired objects.",
+  },
 ];
 
 function SectionTitle({ eyebrow, title, text, dark = false }) {
   return (
     <div className="mx-auto mb-12 max-w-3xl text-center">
-      <p className={`mb-3 text-sm font-semibold uppercase tracking-[0.25em] ${dark ? "text-slate-500" : "text-slate-500"}`}>{eyebrow}</p>
-      <h2 className={`text-3xl font-bold tracking-tight sm:text-4xl ${dark ? "text-slate-50" : "text-slate-950"}`}>{title}</h2>
-      {text && <p className={`mt-4 text-base leading-7 ${dark ? "text-slate-400" : "text-slate-600"}`}>{text}</p>}
+      <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-slate-500">
+        {eyebrow}
+      </p>
+      <h2
+        className={`text-3xl font-bold tracking-tight sm:text-4xl ${
+          dark ? "text-slate-50" : "text-slate-950"
+        }`}
+      >
+        {title}
+      </h2>
+      {text && (
+        <p
+          className={`mt-4 text-base leading-7 ${
+            dark ? "text-slate-400" : "text-slate-600"
+          }`}
+        >
+          {text}
+        </p>
+      )}
     </div>
   );
 }
@@ -144,325 +227,88 @@ function IconCard({ icon: Icon, title, text }) {
   );
 }
 
-function SignatureLogo() {
-  return (
-    <a href="#home" className="group flex items-center gap-3">
-      <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-950 text-sm font-black text-white shadow-sm">K</div>
-      <div>
-        <p className="font-serif text-xl italic leading-none tracking-tight text-slate-950">Kanouj</p>
-        <p className="text-[10px] uppercase tracking-[0.28em] text-slate-400">personal archive</p>
-      </div>
-    </a>
-  );
-}
+function GlobalHeader() {
+  const [isLightSection, setIsLightSection] = useState(false);
 
-function ProfessionalHero() {
-  return (
-    <section id="home" className="relative min-h-[92vh] overflow-hidden bg-[#f5f3ef] px-6 py-8">
-      <div className="absolute inset-x-0 top-0 z-20 border-b border-slate-900/10 bg-[#f5f3ef]/75 backdrop-blur">
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-          <SignatureLogo />
-          <div className="hidden items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-700 md:flex">
-            <a href="#professional" className="rounded-full border border-slate-300 px-3 py-1 hover:bg-white">Professional</a>
-            <a href="#personal" className="rounded-full border border-slate-300 px-3 py-1 hover:bg-white">Personal</a>
-            <a href="#travel" className="rounded-full border border-slate-300 px-3 py-1 hover:bg-white">Travel</a>
-            <a href="#journal" className="rounded-full border border-slate-300 px-3 py-1 hover:bg-white">Journal</a>
-          </div>
-          <a href="#contact" className="rounded-full border border-slate-950 px-4 py-2 text-xs font-bold uppercase tracking-wide text-slate-950 hover:bg-slate-950 hover:text-white">Contact</a>
-        </div>
-      </div>
+  useEffect(() => {
+    let ticking = false;
 
-      <div className="mx-auto grid max-w-7xl items-end gap-10 pt-28 lg:grid-cols-[1.05fr_0.95fr]">
-        <motion.div initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75 }} className="relative z-10">
-          <div className="mb-8 flex flex-wrap gap-2 text-xs font-bold uppercase tracking-wide text-slate-700">
-            <span className="rounded-full border border-slate-300 px-3 py-1">Materials Engineer</span>
-            <span className="rounded-full border border-slate-300 px-3 py-1">Technical Project Engineer</span>
-            <span className="rounded-full border border-slate-300 px-3 py-1">Builder</span>
-          </div>
-          <h1 className="select-none text-[18vw] font-black uppercase leading-[0.74] tracking-[-0.09em] text-slate-900 sm:text-[15vw] lg:text-[11rem]">
-            KAN<br />OUJ
-          </h1>
-          <p className="mt-8 max-w-xl text-lg leading-8 text-slate-700">
-            A professional portfolio first, and a personal universe behind it: engineering work, travel, photography, cars, music, books, food, mythology, opinions, stories, and future brands.
-          </p>
-          <div className="mt-8 flex flex-col gap-4 sm:flex-row">
-            <a href="#professional" className="inline-flex items-center justify-center gap-2 rounded-full bg-slate-950 px-6 py-3 text-sm font-bold text-white shadow-sm hover:bg-slate-800">
-              Enter professional side <ArrowRight size={18} />
-            </a>
-            <a href="#personal" className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-950 px-6 py-3 text-sm font-bold text-slate-950 hover:bg-white">
-              Open personal world <Sparkles size={18} />
-            </a>
-          </div>
-        </motion.div>
+    const updateHeaderTheme = () => {
+      const probeY = 80; // where the header visually sits
+      const lightSectionIds = ["professional"];
 
-        <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.75, delay: 0.08 }} className="relative h-[520px] overflow-hidden rounded-[2rem] border border-slate-900/10 bg-slate-900 shadow-2xl">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_20%,rgba(203,213,225,0.3),transparent_34%),linear-gradient(135deg,#111827,#020617)]" />
-          <div className="absolute inset-x-8 top-8 flex justify-between text-xs font-semibold uppercase tracking-wide text-slate-300">
-            <span>Engineer · Researcher · Creator</span>
-            <span>Aachen</span>
-          </div>
-          <div className="absolute bottom-8 left-8 right-8">
-            <p className="text-sm uppercase tracking-[0.35em] text-slate-400">Portrait placeholder</p>
-            <h2 className="mt-3 text-5xl font-black uppercase leading-none tracking-[-0.08em] text-[#b8c4b4] sm:text-7xl">
-              Build<br />the brand
-            </h2>
-            <p className="mt-5 max-w-md text-sm leading-6 text-slate-300">
-              Replace this block later with your own edited portrait/photo. The professional side stays clean; the personal side becomes vivid and cinematic.
-            </p>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
+      const activeSection = [...document.querySelectorAll("section")].find(
+        (section) => {
+          const rect = section.getBoundingClientRect();
+          return rect.top <= probeY && rect.bottom >= probeY;
+        }
+      );
 
-function TravelMap() {
-  const [active, setActive] = useState(0);
-  const item = travelTimeline[active];
+      setIsLightSection(lightSectionIds.includes(activeSection?.id));
+      ticking = false;
+    };
+
+    const onScrollOrResize = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(updateHeaderTheme);
+        ticking = true;
+      }
+    };
+
+    updateHeaderTheme();
+    window.addEventListener("scroll", onScrollOrResize);
+    window.addEventListener("resize", onScrollOrResize);
+
+    return () => {
+      window.removeEventListener("scroll", onScrollOrResize);
+      window.removeEventListener("resize", onScrollOrResize);
+    };
+  }, []);
+
+  const assetTheme = isLightSection
+    ? "brightness-0 opacity-95"
+    : "brightness-0 invert opacity-95";
+
+  const contactTheme = isLightSection
+    ? "border-black/35 bg-white/70 text-black shadow-black/10 hover:bg-black hover:text-white"
+    : "border-white/45 bg-black/35 text-white shadow-black/40 hover:bg-white hover:text-black";
 
   return (
-    <section id="travel" className="border-y border-white/10 bg-[#050505] px-6 py-24 text-white">
-      <div className="mx-auto max-w-7xl">
-        <SectionTitle dark eyebrow="Travel archive" title="Places I have been, places I want to go" text="A living timeline for trips, drives, photos, food memories, and map-based stories." />
-        <div className="grid gap-8 lg:grid-cols-[1.35fr_0.65fr]">
-          <div className="relative min-h-[520px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b0f0c] p-6 shadow-2xl">
-            <div className="absolute inset-0 opacity-60 bg-[radial-gradient(circle_at_25%_30%,rgba(132,153,126,0.25),transparent_30%),radial-gradient(circle_at_75%_60%,rgba(234,179,8,0.16),transparent_28%)]" />
-            <div className="relative z-10 flex items-center justify-between">
-              <div>
-                <p className="text-xs uppercase tracking-[0.28em] text-slate-500">Equal earth inspired</p>
-                <h3 className="mt-2 text-3xl font-black uppercase tracking-[-0.05em] text-[#b8c4b4]">World map</h3>
-              </div>
-              <Globe2 className="text-[#b8c4b4]" />
-            </div>
-
-            <div className="relative z-10 mt-10 aspect-[16/9] rounded-[1.5rem] border border-white/10 bg-[#f8f5ee] p-4">
-              <svg viewBox="0 0 100 56" className="h-full w-full">
-                <defs>
-                  <filter id="softShadow"><feDropShadow dx="0" dy="1" stdDeviation="0.6" floodOpacity="0.2" /></filter>
-                </defs>
-                <path filter="url(#softShadow)" d="M10 21 C16 14, 28 11, 38 15 C46 18, 45 25, 38 28 C30 32, 20 31, 13 27 C9 25, 7 23, 10 21Z" fill="#9aac90" />
-                <path d="M25 31 C31 33, 35 38, 31 44 C27 50, 20 48, 19 40 C18 35, 21 32, 25 31Z" fill="#9aac90" />
-                <path d="M45 18 C50 12, 63 11, 74 14 C86 17, 91 23, 87 31 C84 39, 70 38, 60 34 C51 31, 41 25, 45 18Z" fill="#9aac90" />
-                <path d="M49 29 C55 31, 57 39, 53 46 C49 52, 43 49, 42 41 C41 35, 44 31, 49 29Z" fill="#9aac90" />
-                <path d="M74 35 C79 36, 83 41, 82 47 C78 49, 72 46, 70 41 C69 38, 71 35, 74 35Z" fill="#9aac90" />
-                <path d="M0 8 C25 1, 75 1, 100 8 M0 28 H100 M0 48 C25 55, 75 55, 100 48" stroke="#d8d6d1" strokeWidth="0.35" fill="none" />
-                {[18, 34, 50, 66, 82].map((x) => <path key={x} d={`M${x} 4 C${x - 4} 18, ${x - 4} 38, ${x} 52`} stroke="#d8d6d1" strokeWidth="0.3" fill="none" />)}
-                {travelTimeline.map((place, idx) => (
-                  <g key={place.place} onClick={() => setActive(idx)} className="cursor-pointer">
-                    <circle cx={place.x} cy={place.y} r={idx === active ? 2.1 : 1.4} fill={idx === active ? "#eab308" : "#111827"} />
-                    <circle cx={place.x} cy={place.y} r="3.2" fill="transparent" stroke={idx === active ? "#eab308" : "transparent"} strokeWidth="0.6" />
-                  </g>
-                ))}
-              </svg>
-            </div>
-          </div>
-
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
-            <p className="text-sm uppercase tracking-[0.28em] text-slate-500">Timeline slider</p>
-            <input
-              type="range"
-              min="0"
-              max={travelTimeline.length - 1}
-              value={active}
-              onChange={(e) => setActive(Number(e.target.value))}
-              className="mt-6 w-full accent-[#b8c4b4]"
-            />
-            <div className="mt-8 rounded-2xl bg-black p-6">
-              <p className="text-sm font-bold text-[#b8c4b4]">{item.year}</p>
-              <h3 className="mt-2 text-4xl font-black tracking-[-0.06em] text-white">{item.place}</h3>
-              <p className="mt-4 leading-7 text-slate-400">{item.note}</p>
-            </div>
-            <div className="mt-6 grid grid-cols-2 gap-3 text-sm text-slate-400">
-              {travelTimeline.map((place, idx) => (
-                <button key={place.place} onClick={() => setActive(idx)} className={`rounded-xl border px-4 py-3 text-left ${idx === active ? "border-[#b8c4b4] bg-[#b8c4b4]/10 text-white" : "border-white/10 bg-white/[0.03] hover:bg-white/[0.06]"}`}>
-                  {place.place}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function PersonalWorld() {
-  return (
-    <section id="personal" className="bg-[#050505] px-6 py-24 text-white">
-      <div className="mx-auto max-w-7xl">
-        <SectionTitle dark eyebrow="Personal world" title="The part of the website that feels alive" text="Cars, travel, singing, books, food, mythology, politics, photos, brands, stories, and everything that turns a CV into a person." />
-
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
-            <Car className="text-[#b8c4b4]" />
-            <h3 className="mt-5 text-2xl font-bold">Cars I have driven</h3>
-            <ul className="mt-4 space-y-2 text-sm text-slate-400">
-              {drivenCars.map((car) => <li key={car}>• {car}</li>)}
-            </ul>
-          </div>
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
-            <Mic className="text-[#b8c4b4]" />
-            <h3 className="mt-5 text-2xl font-bold">Music & singing</h3>
-            <ul className="mt-4 space-y-2 text-sm text-slate-400">
-              {music.map((m) => <li key={m}>• {m}</li>)}
-            </ul>
-          </div>
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
-            <BookOpen className="text-[#b8c4b4]" />
-            <h3 className="mt-5 text-2xl font-bold">Reading shelf</h3>
-            <p className="mt-4 text-sm leading-6 text-slate-400">Books I read, lessons I kept, custom ratings, and whether I would suggest them to other people.</p>
-          </div>
-          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
-            <Camera className="text-[#b8c4b4]" />
-            <h3 className="mt-5 text-2xl font-bold">Edited photos</h3>
-            <p className="mt-4 text-sm leading-6 text-slate-400">A daily visual wall for travel, cars, friends, performances, city walks, food, and experiments.</p>
-          </div>
-        </div>
-
-        <div className="mt-8 grid gap-6 lg:grid-cols-3">
-          {books.map((book) => (
-            <article key={book.title} className="rounded-[2rem] border border-white/10 bg-black p-6">
-              <p className="text-xs uppercase tracking-[0.25em] text-slate-500">Reading note</p>
-              <h3 className="mt-4 text-2xl font-bold text-white">{book.title}</h3>
-              <p className="mt-4 leading-7 text-slate-400">{book.lesson}</p>
-              <p className="mt-5 rounded-full border border-white/10 px-4 py-2 text-xs text-[#b8c4b4]">{book.rating}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function DailyJournal() {
-  return (
-    <section id="journal" className="bg-[#050505] px-6 py-24 text-white">
-      <div className="mx-auto max-w-7xl">
-        <SectionTitle dark eyebrow="Daily habit" title="Update the site like a living notebook" text="The simplest habit: add one photo, one thought, or one tiny story every day. This section is built for that." />
-        <div className="grid gap-6 md:grid-cols-3">
-          {dailyUpdates.map((entry) => (
-            <article key={entry.title} className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 transition hover:-translate-y-1 hover:bg-white/[0.06]">
-              <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#b8c4b4]">{entry.type}</p>
-              <h3 className="mt-4 text-2xl font-bold">{entry.title}</h3>
-              <p className="mt-4 leading-7 text-slate-400">{entry.text}</p>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function BrandSection() {
-  return (
-    <section id="brand" className="border-y border-white/10 bg-[#050505] px-6 py-24 text-white">
-      <div className="mx-auto max-w-7xl">
-        <SectionTitle dark eyebrow="Brand ideas" title="Things I want to build" text="This can become the public home for your ideas, products, writing, future cafés, visual identity, and small creative experiments." />
-        <div className="grid gap-6 md:grid-cols-3">
-          {brandIdeas.map(({ icon: Icon, title, text }) => (
-            <div key={title} className="rounded-[2rem] border border-white/10 bg-black p-7">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#b8c4b4] text-black"><Icon size={22} /></div>
-              <h3 className="mt-6 text-2xl font-bold">{title}</h3>
-              <p className="mt-4 leading-7 text-slate-400">{text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ProfessionalSide() {
-  return (
-    <section id="professional" className="bg-slate-50 px-6 py-24 text-slate-900">
-      <div className="mx-auto max-w-7xl">
-        <SectionTitle
-          eyebrow="Professional"
-          title="A clean portfolio for recruiters, supervisors, and collaborators"
-          text="This is the first layer: precise, technical, easy to scan, and suitable for job applications. The deeper personal layer comes later on the page."
+    <header className="pointer-events-none fixed left-0 right-0 top-0 z-[100] h-[9rem]">
+      {/* Signature — top-left */}
+      <a
+        href="#home"
+        aria-label="Home"
+        className="pointer-events-auto absolute left-6 top-2 group"
+      >
+        <img
+          src="/hero-sign.png"
+          alt="Kanouj signature"
+          className={`h-[7.5rem] w-auto object-contain drop-shadow-[0_3px_14px_rgba(0,0,0,0.45)] transition duration-500 ease-out group-hover:scale-[1.04] ${assetTheme}`}
         />
-        <div className="grid gap-6 md:grid-cols-3">
-          <IconCard icon={Factory} title="Materials & Processes" text="Steel, alloy systems, thermodynamics, microstructure, processing routes, and industrial furnace/process analysis." />
-          <IconCard icon={Wrench} title="Design & Manufacturing" text="Mechanical design, CAD/CFD thinking, manufacturability, process constraints, and engineering trade-off analysis." />
-          <IconCard icon={Database} title="Automation & Data" text="Python tools, data pipelines, image analysis, scientific workflows, and research-focused digital systems." />
-        </div>
+      </a>
 
-        <div className="mt-20 grid gap-6 md:grid-cols-2">
-          {professionalProjects.map((project) => (
-            <motion.article
-              key={project.title}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45 }}
-              className="group rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-            >
-              <div className="mb-5 flex items-center justify-between gap-4">
-                <p className="text-sm font-semibold text-slate-500">{project.category}</p>
-                <ExternalLink className="text-slate-400 transition group-hover:text-slate-950" size={18} />
-              </div>
-              <h3 className="text-2xl font-bold text-slate-950">{project.title}</h3>
-              <p className="mt-4 leading-7 text-slate-600">{project.description}</p>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <span key={tag} className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600">{tag}</span>
-                ))}
-              </div>
-            </motion.article>
-          ))}
-        </div>
+      {/* Contact — top-center */}
+      <a
+        href="#contact"
+        className={`pointer-events-auto absolute left-1/2 top-8 -translate-x-1/2 rounded-full border px-7 py-3 text-xs font-semibold uppercase tracking-[0.22em] shadow-lg backdrop-blur-md transition duration-500 ease-out ${contactTheme}`}
+      >
+        Contact
+      </a>
 
-        <div className="mt-20">
-          <SectionTitle eyebrow="Skills" title="Technical strengths" />
-          <div className="flex flex-wrap justify-center gap-3">
-            {skills.map((skill) => (
-              <span key={skill} className="rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium text-slate-700 shadow-sm">{skill}</span>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-20 mx-auto max-w-5xl space-y-5">
-          {experience.map((item) => (
-            <div key={item.role} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
-                <div>
-                  <h3 className="text-xl font-bold text-slate-950">{item.role}</h3>
-                  <p className="mt-1 text-sm font-medium text-slate-500">{item.place}</p>
-                </div>
-                <Cpu className="hidden text-slate-400 sm:block" size={22} />
-              </div>
-              <p className="mt-4 leading-7 text-slate-600">{item.detail}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function ContactFooter() {
-  const visitEstimate = useMemo(() => Math.floor(Date.now() / 86400000) % 10000, []);
-
-  return (
-    <section id="contact" className="bg-[#050505] px-6 py-24 text-white">
-      <div className="mx-auto max-w-5xl rounded-[2rem] border border-white/10 bg-[#b8c4b4] p-8 text-center text-black shadow-2xl sm:p-12">
-        <p className="text-sm font-black uppercase tracking-[0.25em] opacity-70">Contact / links</p>
-        <h2 className="mt-4 text-4xl font-black tracking-[-0.06em] sm:text-6xl">Professional outside. Personal inside.</h2>
-        <p className="mx-auto mt-5 max-w-2xl leading-7 opacity-80">
-          Replace these links with your real email, Instagram, LinkedIn, GitHub, Spotify, writing page, and future shop.
-        </p>
-        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <a href="mailto:your.email@example.com" className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-white hover:bg-slate-900"><Mail size={18} /> Email</a>
-          <a href="https://www.instagram.com" className="inline-flex items-center gap-2 rounded-full border border-black/20 px-6 py-3 text-sm font-bold hover:bg-black/10"><ExternalLink size={18} /> Instagram</a>
-          <a href="https://www.linkedin.com" className="inline-flex items-center gap-2 rounded-full border border-black/20 px-6 py-3 text-sm font-bold hover:bg-black/10"><ExternalLink size={18} /> LinkedIn</a>
-          <a href="/cv.pdf" className="inline-flex items-center gap-2 rounded-full border border-black/20 px-6 py-3 text-sm font-bold hover:bg-black/10"><FileText size={18} /> CV</a>
-        </div>
-        <div className="mt-8 flex items-center justify-center gap-2 text-sm opacity-70"><MapPin size={16} /> Aachen, Germany · Soft visit counter placeholder: {visitEstimate}</div>
-      </div>
-      <footer className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-8 text-center text-sm text-slate-500">
-        © {new Date().getFullYear()} Kanouj. Personal brand, professional portfolio, living archive.
-      </footer>
-    </section>
+      {/* Logo — top-right */}
+      <a
+        href="#home"
+        aria-label="KGT logo"
+        className="pointer-events-auto absolute right-2 top-2 group"
+      >
+        <img
+          src="/hero-logo.png"
+          alt="KGT logo"
+          className={`h-[7.5rem] w-[7.5rem] object-contain drop-shadow-[0_3px_14px_rgba(0,0,0,0.45)] transition duration-500 ease-out group-hover:scale-[1.04] ${assetTheme}`}
+        />
+      </a>
+    </header>
   );
 }
 
@@ -476,6 +322,7 @@ function FloatingButtons() {
       >
         ↑
       </a>
+
       <a
         href="#contact"
         aria-label="Go to bottom"
@@ -487,9 +334,543 @@ function FloatingButtons() {
   );
 }
 
+function LoadingScreen() {
+  return (
+    <motion.div
+      initial={{ opacity: 1 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-[#050505]"
+    >
+      <div className="relative flex h-40 w-40 items-center justify-center">
+        <div className="absolute h-36 w-36 animate-spin rounded-[2rem] border-2 border-white/80 border-t-transparent shadow-[0_0_30px_rgba(255,255,255,0.25)]" />
+        <div className="absolute h-28 w-28 animate-[spin_2.8s_linear_infinite_reverse] rounded-[1.6rem] border border-[#b8c4b4]/70 border-b-transparent" />
+        <img
+          src="/hero-logo.png"
+          alt="KGT logo"
+          className="relative h-24 w-24 rounded-2xl object-contain shadow-2xl"
+        />
+      </div>
+      <p className="absolute bottom-10 text-xs font-bold uppercase tracking-[0.35em] text-white/50">
+        Loading Kanouj
+      </p>
+    </motion.div>
+  );
+}
+
+function ProfessionalHero() {
+  return (
+    <section
+      id="home"
+      className="relative min-h-screen overflow-hidden bg-[#050505]"
+    >
+      <img
+        src="/hero-kanouj.png"
+        alt="Kanouj hero cover"
+        className="absolute inset-0 h-full w-full object-cover"
+      />
+
+      <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black/25" />
+
+      {/* Functional welcome text + live scroll prompt */}
+      <a
+        href="#professional"
+        aria-label="Scroll to professional section"
+        className="absolute bottom-6 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-5 text-[#c7d0bf]"
+      >
+        <span className="mb-5 max-w-xl text-center text-lg font-semibold leading-7 tracking-normal text-[#c7d0bf]/95">
+          Welcome to my world
+        </span>
+
+        <span className="relative h-10 w-6 rounded-full border border-[#c7d0bf]/80">
+          <motion.span
+            animate={{ y: [6, 18, 6], opacity: [0.25, 1, 0.25] }}
+            transition={{
+              duration: 1.4,
+              repeat: Infinity,
+              ease: "easeInOut",
+            }}
+            className="absolute left-1/2 top-0 h-1.5 w-1.5 -translate-x-1/2 rounded-full bg-[#c7d0bf]"
+          />
+        </span>
+
+        <motion.span
+          animate={{ y: [0, 5, 0], opacity: [0.35, 1, 0.35] }}
+          transition={{
+            duration: 1.4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="-mt-3 text-xl leading-none"
+        >
+          ˅
+        </motion.span>
+      </a>
+    </section>
+  );
+}
+
+function ProfessionalSide() {
+  return (
+    <section
+      id="professional"
+      className="bg-slate-50 px-6 py-24 text-slate-900"
+    >
+      <div className="mx-auto max-w-7xl">
+        <SectionTitle
+          eyebrow="Professional"
+          title="A clean portfolio for recruiters, supervisors, and collaborators"
+          text="This is the first layer: precise, technical, easy to scan, and suitable for job applications. The deeper personal layer comes later on the page."
+        />
+
+        <div className="grid gap-6 md:grid-cols-3">
+          <IconCard
+            icon={Factory}
+            title="Materials & Processes"
+            text="Steel, alloy systems, thermodynamics, microstructure, processing routes, and industrial furnace/process analysis."
+          />
+          <IconCard
+            icon={Wrench}
+            title="Design & Manufacturing"
+            text="Mechanical design, CAD/CFD thinking, manufacturability, process constraints, and engineering trade-off analysis."
+          />
+          <IconCard
+            icon={Database}
+            title="Automation & Data"
+            text="Python tools, data pipelines, image analysis, scientific workflows, and research-focused digital systems."
+          />
+        </div>
+
+        <div className="mt-20 grid gap-6 md:grid-cols-2">
+          {professionalProjects.map((project) => (
+            <motion.article
+              key={project.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45 }}
+              className="group rounded-2xl border border-slate-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+            >
+              <div className="mb-5 flex items-center justify-between gap-4">
+                <p className="text-sm font-semibold text-slate-500">
+                  {project.category}
+                </p>
+                <ExternalLink
+                  className="text-slate-400 transition group-hover:text-slate-950"
+                  size={18}
+                />
+              </div>
+              <h3 className="text-2xl font-bold text-slate-950">
+                {project.title}
+              </h3>
+              <p className="mt-4 leading-7 text-slate-600">
+                {project.description}
+              </p>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {project.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </motion.article>
+          ))}
+        </div>
+
+        <div className="mt-20">
+          <SectionTitle eyebrow="Skills" title="Technical strengths" />
+          <div className="flex flex-wrap justify-center gap-3">
+            {skills.map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-medium text-slate-700 shadow-sm"
+              >
+                {skill}
+              </span>
+            ))}
+          </div>
+        </div>
+
+        <div id="experience" className="mx-auto mt-20 max-w-5xl space-y-5">
+          {experience.map((item) => (
+            <div
+              key={item.role}
+              className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            >
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+                <div>
+                  <h3 className="text-xl font-bold text-slate-950">
+                    {item.role}
+                  </h3>
+                  <p className="mt-1 text-sm font-medium text-slate-500">
+                    {item.place}
+                  </p>
+                </div>
+                <Cpu className="hidden text-slate-400 sm:block" size={22} />
+              </div>
+              <p className="mt-4 leading-7 text-slate-600">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function PersonalWorld() {
+  return (
+    <section id="personal" className="bg-[#050505] px-6 py-24 text-white">
+      <div className="mx-auto max-w-7xl">
+        <SectionTitle
+          dark
+          eyebrow="Personal world"
+          title="The part of the website that feels alive"
+          text="Cars, travel, singing, books, food, mythology, politics, photos, brands, stories, and everything that turns a CV into a person."
+        />
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
+            <Car className="text-[#b8c4b4]" />
+            <h3 className="mt-5 text-2xl font-bold">Cars I have driven</h3>
+            <ul className="mt-4 space-y-2 text-sm text-slate-400">
+              {drivenCars.map((car) => (
+                <li key={car}>• {car}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
+            <Mic className="text-[#b8c4b4]" />
+            <h3 className="mt-5 text-2xl font-bold">Music & singing</h3>
+            <ul className="mt-4 space-y-2 text-sm text-slate-400">
+              {music.map((m) => (
+                <li key={m}>• {m}</li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
+            <BookOpen className="text-[#b8c4b4]" />
+            <h3 className="mt-5 text-2xl font-bold">Reading shelf</h3>
+            <p className="mt-4 text-sm leading-6 text-slate-400">
+              Books I read, lessons I kept, custom ratings, and whether I would
+              suggest them to other people.
+            </p>
+          </div>
+
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
+            <Camera className="text-[#b8c4b4]" />
+            <h3 className="mt-5 text-2xl font-bold">Edited photos</h3>
+            <p className="mt-4 text-sm leading-6 text-slate-400">
+              A daily visual wall for travel, cars, friends, performances, city
+              walks, food, and experiments.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-8 grid gap-6 lg:grid-cols-3">
+          {books.map((book) => (
+            <article
+              key={book.title}
+              className="rounded-[2rem] border border-white/10 bg-black p-6"
+            >
+              <p className="text-xs uppercase tracking-[0.25em] text-slate-500">
+                Reading note
+              </p>
+              <h3 className="mt-4 text-2xl font-bold text-white">
+                {book.title}
+              </h3>
+              <p className="mt-4 leading-7 text-slate-400">{book.lesson}</p>
+              <p className="mt-5 rounded-full border border-white/10 px-4 py-2 text-xs text-[#b8c4b4]">
+                {book.rating}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function TravelMap() {
+  const [active, setActive] = useState(0);
+  const item = travelTimeline[active];
+
+  return (
+    <section
+      id="travel"
+      className="border-y border-white/10 bg-[#050505] px-6 py-24 text-white"
+    >
+      <div className="mx-auto max-w-7xl">
+        <SectionTitle
+          dark
+          eyebrow="Travel archive"
+          title="Places I have been, places I want to go"
+          text="A living timeline for trips, drives, photos, food memories, and map-based stories."
+        />
+
+        <div className="grid gap-8 lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="relative min-h-[520px] overflow-hidden rounded-[2rem] border border-white/10 bg-[#0b0f0c] p-6 shadow-2xl">
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_30%,rgba(132,153,126,0.25),transparent_30%),radial-gradient(circle_at_75%_60%,rgba(234,179,8,0.16),transparent_28%)] opacity-60" />
+
+            <div className="relative z-10 flex items-center justify-between">
+              <div>
+                <p className="text-xs uppercase tracking-[0.28em] text-slate-500">
+                  Equal earth inspired
+                </p>
+                <h3 className="mt-2 text-3xl font-black uppercase tracking-[-0.05em] text-[#b8c4b4]">
+                  World map
+                </h3>
+              </div>
+              <Globe2 className="text-[#b8c4b4]" />
+            </div>
+
+            <div className="relative z-10 mt-10 aspect-[16/9] rounded-[1.5rem] border border-white/10 bg-[#f8f5ee] p-4">
+              <svg viewBox="0 0 100 56" className="h-full w-full">
+                <path
+                  d="M10 21 C16 14, 28 11, 38 15 C46 18, 45 25, 38 28 C30 32, 20 31, 13 27 C9 25, 7 23, 10 21Z"
+                  fill="#9aac90"
+                />
+                <path
+                  d="M25 31 C31 33, 35 38, 31 44 C27 50, 20 48, 19 40 C18 35, 21 32, 25 31Z"
+                  fill="#9aac90"
+                />
+                <path
+                  d="M45 18 C50 12, 63 11, 74 14 C86 17, 91 23, 87 31 C84 39, 70 38, 60 34 C51 31, 41 25, 45 18Z"
+                  fill="#9aac90"
+                />
+                <path
+                  d="M49 29 C55 31, 57 39, 53 46 C49 52, 43 49, 42 41 C41 35, 44 31, 49 29Z"
+                  fill="#9aac90"
+                />
+                <path
+                  d="M74 35 C79 36, 83 41, 82 47 C78 49, 72 46, 70 41 C69 38, 71 35, 74 35Z"
+                  fill="#9aac90"
+                />
+                <path
+                  d="M0 8 C25 1, 75 1, 100 8 M0 28 H100 M0 48 C25 55, 75 55, 100 48"
+                  stroke="#d8d6d1"
+                  strokeWidth="0.35"
+                  fill="none"
+                />
+                {[18, 34, 50, 66, 82].map((x) => (
+                  <path
+                    key={x}
+                    d={`M${x} 4 C${x - 4} 18, ${x - 4} 38, ${x} 52`}
+                    stroke="#d8d6d1"
+                    strokeWidth="0.3"
+                    fill="none"
+                  />
+                ))}
+
+                {travelTimeline.map((place, idx) => (
+                  <g
+                    key={place.place}
+                    onClick={() => setActive(idx)}
+                    className="cursor-pointer"
+                  >
+                    <circle
+                      cx={place.x}
+                      cy={place.y}
+                      r={idx === active ? 2.1 : 1.4}
+                      fill={idx === active ? "#eab308" : "#111827"}
+                    />
+                    <circle
+                      cx={place.x}
+                      cy={place.y}
+                      r="3.2"
+                      fill="transparent"
+                      stroke={idx === active ? "#eab308" : "transparent"}
+                      strokeWidth="0.6"
+                    />
+                  </g>
+                ))}
+              </svg>
+            </div>
+          </div>
+
+          <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6">
+            <p className="text-sm uppercase tracking-[0.28em] text-slate-500">
+              Timeline slider
+            </p>
+            <input
+              type="range"
+              min="0"
+              max={travelTimeline.length - 1}
+              value={active}
+              onChange={(e) => setActive(Number(e.target.value))}
+              className="mt-6 w-full accent-[#b8c4b4]"
+            />
+
+            <div className="mt-8 rounded-2xl bg-black p-6">
+              <p className="text-sm font-bold text-[#b8c4b4]">{item.year}</p>
+              <h3 className="mt-2 text-4xl font-black tracking-[-0.06em] text-white">
+                {item.place}
+              </h3>
+              <p className="mt-4 leading-7 text-slate-400">{item.note}</p>
+            </div>
+
+            <div className="mt-6 grid grid-cols-2 gap-3 text-sm text-slate-400">
+              {travelTimeline.map((place, idx) => (
+                <button
+                  key={place.place}
+                  onClick={() => setActive(idx)}
+                  className={`rounded-xl border px-4 py-3 text-left ${
+                    idx === active
+                      ? "border-[#b8c4b4] bg-[#b8c4b4]/10 text-white"
+                      : "border-white/10 bg-white/[0.03] hover:bg-white/[0.06]"
+                  }`}
+                >
+                  {place.place}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function DailyJournal() {
+  return (
+    <section id="journal" className="bg-[#050505] px-6 py-24 text-white">
+      <div className="mx-auto max-w-7xl">
+        <SectionTitle
+          dark
+          eyebrow="Daily habit"
+          title="Update the site like a living notebook"
+          text="The simplest habit: add one photo, one thought, or one tiny story every day. This section is built for that."
+        />
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {dailyUpdates.map((entry) => (
+            <article
+              key={entry.title}
+              className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 transition hover:-translate-y-1 hover:bg-white/[0.06]"
+            >
+              <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#b8c4b4]">
+                {entry.type}
+              </p>
+              <h3 className="mt-4 text-2xl font-bold">{entry.title}</h3>
+              <p className="mt-4 leading-7 text-slate-400">{entry.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function BrandSection() {
+  return (
+    <section
+      id="brand"
+      className="border-y border-white/10 bg-[#050505] px-6 py-24 text-white"
+    >
+      <div className="mx-auto max-w-7xl">
+        <SectionTitle
+          dark
+          eyebrow="Brand ideas"
+          title="Things I want to build"
+          text="This can become the public home for your ideas, products, writing, future cafés, visual identity, and small creative experiments."
+        />
+
+        <div className="grid gap-6 md:grid-cols-3">
+          {brandIdeas.map(({ icon: Icon, title, text }) => (
+            <div
+              key={title}
+              className="rounded-[2rem] border border-white/10 bg-black p-7"
+            >
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#b8c4b4] text-black">
+                <Icon size={22} />
+              </div>
+              <h3 className="mt-6 text-2xl font-bold">{title}</h3>
+              <p className="mt-4 leading-7 text-slate-400">{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ContactFooter() {
+  const visitEstimate = useMemo(
+    () => Math.floor(Date.now() / 86400000) % 10000,
+    []
+  );
+
+  return (
+    <section id="contact" className="bg-[#050505] px-6 py-24 text-white">
+      <div className="mx-auto max-w-5xl rounded-[2rem] border border-white/10 bg-[#b8c4b4] p-8 text-center text-black shadow-2xl sm:p-12">
+        <p className="text-sm font-black uppercase tracking-[0.25em] opacity-70">
+          Contact / links
+        </p>
+        <h2 className="mt-4 text-4xl font-black tracking-[-0.06em] sm:text-6xl">
+          Professional outside. Personal inside.
+        </h2>
+        <p className="mx-auto mt-5 max-w-2xl leading-7 opacity-80">
+          Replace these links with your real email, Instagram, LinkedIn, GitHub,
+          Spotify, writing page, and future shop.
+        </p>
+
+        <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <a
+            href="mailto:your.email@example.com"
+            className="inline-flex items-center gap-2 rounded-full bg-black px-6 py-3 text-sm font-bold text-white hover:bg-slate-900"
+          >
+            <Mail size={18} /> Email
+          </a>
+          <a
+            href="https://www.instagram.com"
+            className="inline-flex items-center gap-2 rounded-full border border-black/20 px-6 py-3 text-sm font-bold hover:bg-black/10"
+          >
+            <ExternalLink size={18} /> Instagram
+          </a>
+          <a
+            href="https://www.linkedin.com"
+            className="inline-flex items-center gap-2 rounded-full border border-black/20 px-6 py-3 text-sm font-bold hover:bg-black/10"
+          >
+            <ExternalLink size={18} /> LinkedIn
+          </a>
+          <a
+            href="/cv.pdf"
+            className="inline-flex items-center gap-2 rounded-full border border-black/20 px-6 py-3 text-sm font-bold hover:bg-black/10"
+          >
+            <FileText size={18} /> CV
+          </a>
+        </div>
+
+        <div className="mt-8 flex items-center justify-center gap-2 text-sm opacity-70">
+          <MapPin size={16} /> Aachen, Germany · Soft visit counter placeholder:{" "}
+          {visitEstimate}
+        </div>
+      </div>
+
+      <footer className="mx-auto mt-12 max-w-7xl border-t border-white/10 pt-8 text-center text-sm text-slate-500">
+        © {new Date().getFullYear()} Kanouj. Personal brand, professional
+        portfolio, living archive.
+      </footer>
+    </section>
+  );
+}
+
 export default function PersonalPortfolioWebsite() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLoading(false), 1200);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <main className="min-h-screen scroll-smooth bg-slate-50 text-slate-900">
+      {loading && <LoadingScreen />}
+      <GlobalHeader />
       <FloatingButtons />
       <ProfessionalHero />
       <ProfessionalSide />
@@ -497,20 +878,34 @@ export default function PersonalPortfolioWebsite() {
       <TravelMap />
       <DailyJournal />
       <BrandSection />
+
       <section className="bg-[#050505] px-6 pb-12 text-white">
         <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
           <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-7">
             <Newspaper className="text-[#b8c4b4]" />
-            <h3 className="mt-5 text-2xl font-bold">News and ideas I follow</h3>
-            <p className="mt-4 leading-7 text-slate-400">A future section for curated news, videos, political thoughts, mythology character studies, and essays you want to publish or showcase.</p>
+            <h3 className="mt-5 text-2xl font-bold">
+              News and ideas I follow
+            </h3>
+            <p className="mt-4 leading-7 text-slate-400">
+              A future section for curated news, videos, political thoughts,
+              mythology character studies, and essays you want to publish or
+              showcase.
+            </p>
           </div>
+
           <div className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-7">
             <Plane className="text-[#b8c4b4]" />
-            <h3 className="mt-5 text-2xl font-bold">Food, cities, and rituals</h3>
-            <p className="mt-4 leading-7 text-slate-400">Your food preferences, ramen notes, café dreams, city guides, travel memories, and things you would recommend to friends.</p>
+            <h3 className="mt-5 text-2xl font-bold">
+              Food, cities, and rituals
+            </h3>
+            <p className="mt-4 leading-7 text-slate-400">
+              Your food preferences, ramen notes, café dreams, city guides,
+              travel memories, and things you would recommend to friends.
+            </p>
           </div>
         </div>
       </section>
+
       <ContactFooter />
     </main>
   );
